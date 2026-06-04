@@ -1,0 +1,110 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "search_travel_guide",
+      "description": "Search travel guide content for a destination.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "Destination city name."
+          },
+          "search_mode": {
+            "type": "string",
+            "description": "Retrieval mode.",
+            "enum": ["vector", "keyword", "hybrid"],
+            "default": "hybrid"
+          }
+        },
+        "required": ["location"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_weather_info",
+      "description": "Query weather information for a location and date range.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "City name or city code."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format."
+          },
+          "num_days": {
+            "type": "integer",
+            "description": "Number of days to query.",
+            "default": 1
+          }
+        },
+        "required": ["location", "start_date"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "query_route",
+      "description": "Query route options between two places.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_location": {
+            "type": "string",
+            "description": "Start place or coordinate."
+          },
+          "end_location": {
+            "type": "string",
+            "description": "Destination place."
+          },
+          "city_code": {
+            "type": "string",
+            "description": "City code."
+          }
+        },
+        "required": ["end_location"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "recommend_hotels",
+      "description": "Recommend hotels based on user requirements.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "requirements": {
+            "type": "string",
+            "description": "Hotel requirements, including location, budget, facilities, or travel style."
+          }
+        },
+        "required": ["requirements"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_hotel_reviews",
+      "description": "Get user reviews for a given hotel.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "hotel_name": {
+            "type": "string",
+            "description": "Hotel name."
+          }
+        },
+        "required": ["hotel_name"]
+      }
+    }
+  }
+]
